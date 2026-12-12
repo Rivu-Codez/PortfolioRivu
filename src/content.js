@@ -10,7 +10,6 @@ export const content = {
     contact: '05',
   },
   labels: {
-    projectScreenshotPlaceholder: 'Screenshot coming later',
     viewOnGithub: 'View on GitHub',
     viewOnLinkedin: 'View on LinkedIn',
     projectTechnologies: 'technologies',
@@ -102,7 +101,6 @@ export const content = {
         description: 'A gamified e-learning platform website for STEM-based education, designed for middle school students (Class 5–8) to help them visualize everyday concepts and understand them properly.',
         tags: ['JavaScript'],
         repo: 'https://github.com/Rivu-Codez/STEM-Coding-Website',
-        screenshot: null,
       },
       {
         name: 'Snake-Game-In-C',
@@ -110,7 +108,6 @@ export const content = {
         description: 'A Snake game made in the C programming language.',
         tags: ['C'],
         repo: 'https://github.com/Rivu-Codez/Snake-Game-In-C',
-        screenshot: null,
       },
       {
         name: 'FIFA-Probability',
@@ -118,7 +115,6 @@ export const content = {
         description: 'Simulating the 2026 FIFA World Cup in Python using a custom mathematical model, evaluating predicted tournament progression against real-world performance.',
         tags: ['Python', 'Pandas', 'NumPy', 'Matplotlib'],
         repo: 'https://github.com/Rivu-Codez/FIFA-Probability',
-        screenshot: null,
       },
     ],
   },

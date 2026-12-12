@@ -61,8 +61,6 @@ h3 { margin: 0; color: var(--color-white); font-size: clamp(2rem, 3vw, 3.5rem); 
 .project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--grid-gap); margin-top: 2rem; }
 .project-card { overflow: hidden; background: transparent; transition: transform 180ms ease; }
 .project-card:hover { transform: translateY(-0.35rem); }
-.project-image, .project-placeholder { display: grid; width: 100%; aspect-ratio: 16 / 9; place-items: center; object-fit: cover; }
-.project-placeholder { color: var(--color-muted); background: linear-gradient(135deg, #0b0b0b, #1a1a18); font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; }
 .project-card-body { padding: 1.5rem 0 0; }
 .project-language { margin: 0 0 0.75rem; color: var(--color-muted); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
 .project-card-body > p:not(.project-language) { min-height: 5.5rem; margin: 1rem 0 0; color: var(--color-muted); line-height: 1.6; }
