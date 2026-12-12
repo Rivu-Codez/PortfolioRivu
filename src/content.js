@@ -44,7 +44,7 @@ export const content = {
       },
       {
         label: 'Skills',
-        preview: 'Python (NumPy, Matplotlib), C, Git; GDScript (learning)',
+        preview: 'Python (NumPy, Matplotlib, Pandas), C, Git; learning AI tools',
         target: 'skills',
       },
       {
@@ -75,6 +75,7 @@ export const content = {
     entries: [
       {
         qualification: 'B.Tech CSE (AI-ML), 1st year',
+        institution: 'SRM University, Ramapuram, Chennai',
       },
     ],
   },
@@ -83,12 +84,12 @@ export const content = {
     heading: 'Skills',
     groups: [
       {
-        label: 'Comfortable / working with',
-        items: ['Python (with NumPy, Matplotlib and Pandas)', 'C', 'Git'],
+        label: 'Working With',
+        items: ['Python (with NumPy, Matplotlib and Pandas)', 'C programming language', 'managing workflows using git'],
       },
       {
         label: 'Learning',
-        items: ['GDScript (preliminary)'],
+        items: ['GDScript (preliminary)', 'Mathematics for ML', 'Learning AI Tools'],
       },
     ],
   },
@@ -125,7 +126,7 @@ export const content = {
 
   contact: {
     heading: 'Contact',
-    intro: 'Interested in talking about projects, learning or machine learning? Reach out.',
+    intro: 'Interested in working with projects or learning together? Reach out',
     github: 'https://github.com/Rivu-Codez',
     linkedin: 'https://www.linkedin.com/in/rivu-ghosh-abc2026/',
     emailParts: ['rivughosh2021', '@gmail.com'],
