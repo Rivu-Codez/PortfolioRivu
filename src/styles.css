@@ -17,9 +17,9 @@
   text-rendering: optimizeLegibility;
 }
 
-* { box-sizing: border-box; }
+* { box-sizing: border-box; min-width: 0; }
 html { background: var(--color-black); scroll-behavior: smooth; }
-body { min-width: 320px; margin: 0; background: var(--color-black); font-weight: 400; }
+body { min-width: 320px; margin: 0; overflow-x: hidden; background: var(--color-black); font-weight: 400; }
 button, a { font: inherit; }
 button:focus-visible, a:focus-visible { outline: 2px solid var(--color-white); outline-offset: 5px; }
 ::selection { color: var(--color-black); background: var(--color-white); }
@@ -66,13 +66,14 @@ h3 { margin: 0; color: var(--color-white); font-size: clamp(2rem, 3vw, 3.5rem); 
 .skill-group ul { display: grid; gap: 0.5rem; padding: 0; margin: 1.25rem 0 0; list-style: none; }
 .skill-group li, .project-tags span { padding: 0 0 0.5rem; color: var(--color-muted); font-size: 0.95rem; }
 .project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--grid-gap); margin-top: 2rem; }
-.project-card { overflow: hidden; background: transparent; transition: transform 180ms ease; }
+.project-card { display: flex; min-width: 0; overflow: hidden; background: transparent; transition: transform 180ms ease; }
 .project-card:hover { transform: translateY(-0.35rem); }
-.project-card-body { padding: 1.5rem 0 0; }
+.project-card-body { display: flex; width: 100%; min-height: 100%; flex-direction: column; padding: 1.5rem 0 0; }
 .project-language { margin: 0 0 0.75rem; color: var(--color-muted); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
 .project-card-body > p:not(.project-language) { min-height: 5.5rem; margin: 1rem 0 0; color: var(--color-muted); line-height: 1.6; }
 .project-tags { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.5rem 0; }
 .project-tags span { border-bottom: 0; padding: 0; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; }
+.project-card-body > .text-link { margin-top: auto; padding-top: 2rem; }
 .text-link, .button-link { color: var(--color-white); font-weight: 700; text-underline-offset: 0.35rem; }
 .text-link:hover, .button-link:hover { text-decoration-thickness: 2px; }
 .contact-section { min-height: auto; padding-bottom: 8rem; }
