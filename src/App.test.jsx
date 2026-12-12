@@ -19,8 +19,8 @@ describe('App', () => {
   it('renders the three project GitHub links and contact links without exposing the email address', () => {
     render(<App />)
 
-    expect(screen.getByRole('link', { name: 'View on LinkedIn' })).toHaveAttribute('href', 'https://www.linkedin.com/in/rivu-ghosh-abc2026/')
-    expect(screen.getAllByRole('link', { name: 'View on GitHub' })).toHaveLength(4)
+    expect(screen.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute('href', 'https://www.linkedin.com/in/rivu-ghosh-abc2026/')
+    expect(screen.getAllByRole('link', { name: 'GitHub' })).toHaveLength(4)
     expect(document.body.innerHTML).not.toContain('rivughosh2021@gmail.com')
   })
 })
