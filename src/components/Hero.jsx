@@ -1,29 +1,29 @@
 import { motion } from 'framer-motion'
 import { content } from '../content.js'
-import OrbitBubbles from './OrbitBubbles.jsx'
 
 function Hero() {
   return (
     <section className="hero" aria-labelledby="hero-title">
-      <div className="hero-copy">
-        <p className="eyebrow">{content.hero.eyebrow}</p>
-        <h1 id="hero-title">{content.site.name}</h1>
-        <p className="hero-tagline">{content.site.tagline}</p>
-      </div>
-
-      <div className="portrait-wrap">
-        <div className="portrait-glow" aria-hidden="true" />
+      <div className="hero-media">
         <motion.img
-          className="portrait"
+          className="hero-image"
           src={content.site.portrait}
           alt={content.site.portraitAlt}
-          initial={{ opacity: 0, scale: 0.94 }}
+          initial={{ opacity: 0, scale: 1.04 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.6, ease: 'easeOut' }}
+          transition={{ duration: 0.8, ease: 'easeOut' }}
         />
       </div>
-
-      <OrbitBubbles bubbles={content.hero.bubbles} hint={content.hero.interactionHint} />
+      <div className="hero-overlay" aria-hidden="true" />
+      <div className="hero-grid">
+        <p className="eyebrow">{content.hero.eyebrow}</p>
+        <div className="hero-heading">
+          <h1 id="hero-title">{content.site.name}</h1>
+          <p className="hero-tagline">{content.site.tagline}</p>
+          <a className="hero-cta" href="#projects">{content.hero.ctaLabel}</a>
+        </div>
+        <p className="hero-index">01 / 05 <span>Machine learning in progress</span></p>
+      </div>
     </section>
   )
 }

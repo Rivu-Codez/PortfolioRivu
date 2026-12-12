@@ -34,6 +34,7 @@ export const content = {
 
   hero: {
     eyebrow: 'Portfolio',
+    ctaLabel: 'View selected work',
     interactionHint: 'Hover or tap the bubbles',
     bubbles: [
       {
