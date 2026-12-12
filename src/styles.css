@@ -106,9 +106,12 @@ h3 { margin: 0; color: var(--color-text); font-size: 1.25rem; }
   .bubble-card { top: calc(100% + 0.75rem); left: 50%; width: min(13rem, 58vw); transform: translateX(-50%); }
   .orbit-hint { bottom: 3%; }
   .skill-groups, .project-grid { grid-template-columns: 1fr; }
+  .contact-actions { align-items: stretch; flex-direction: column; }
+  .button-link { width: 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .orbit-bubbles { animation: none; }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
 }

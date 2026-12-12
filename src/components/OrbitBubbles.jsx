@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 
 function OrbitBubbles({ bubbles, hint }) {
+  const stageRef = useRef(null)
   const [openLabel, setOpenLabel] = useState(null)
   const [hasInteracted, setHasInteracted] = useState(false)
 
@@ -11,7 +12,15 @@ function OrbitBubbles({ bubbles, hint }) {
     }
 
     window.addEventListener('keydown', closeOnEscape)
-    return () => window.removeEventListener('keydown', closeOnEscape)
+    function closeOnOutsidePointer(event) {
+      if (!stageRef.current?.contains(event.target)) setOpenLabel(null)
+    }
+
+    window.addEventListener('pointerdown', closeOnOutsidePointer)
+    return () => {
+      window.removeEventListener('keydown', closeOnEscape)
+      window.removeEventListener('pointerdown', closeOnOutsidePointer)
+    }
   }, [])
 
   function openBubble(label) {
@@ -31,7 +40,7 @@ function OrbitBubbles({ bubbles, hint }) {
   }
 
   return (
-    <div className="orbit-stage" aria-label="Explore portfolio sections">
+    <div className="orbit-stage" ref={stageRef} aria-label="Explore portfolio sections">
       <div className="orbit-ring" aria-hidden="true" />
       <div className={`orbit-bubbles${openLabel ? ' is-paused' : ''}`}>
         {bubbles.map((bubble, index) => {
@@ -49,6 +58,7 @@ function OrbitBubbles({ bubbles, hint }) {
                 type="button"
                 aria-label={`Open ${bubble.label} preview`}
                 aria-expanded={isOpen}
+                aria-controls={`bubble-preview-${index}`}
                 onClick={() => toggleBubble(bubble.label)}
               >
                 <span aria-hidden="true">{bubble.label.slice(0, 1)}</span>
@@ -59,6 +69,7 @@ function OrbitBubbles({ bubbles, hint }) {
                 {isOpen && (
                   <motion.div
                     className="bubble-card"
+                    id={`bubble-preview-${index}`}
                     role="status"
                     initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
