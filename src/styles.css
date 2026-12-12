@@ -33,9 +33,9 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--color-white); o
 .hero { position: relative; min-height: 100svh; overflow: hidden; background: var(--color-black); isolation: isolate; }
 .hero-media { position: absolute; inset: 0; z-index: -2; overflow: hidden; }
 .hero-media::after { position: absolute; top: 16%; bottom: 12%; left: var(--page-gutter); width: 2px; background: var(--accent); content: ''; }
-.hero-image { position: absolute; inset: -10% 0; width: 100%; height: 120%; object-fit: cover; object-position: center 20%; filter: grayscale(100%) contrast(1.12) brightness(0.64); }
+.hero-image { position: absolute; inset: -10% 0; width: 100%; height: 120%; object-fit: cover; object-position: 46% 20%; filter: grayscale(100%) contrast(1.12) brightness(0.64); }
 .hero-overlay { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(5, 5, 5, 0.98) 0%, rgba(5, 5, 5, 0.86) 28%, rgba(5, 5, 5, 0.42) 62%, rgba(5, 5, 5, 0.2) 100%), linear-gradient(0deg, rgba(5, 5, 5, 0.86) 0%, transparent 34%, rgba(5, 5, 5, 0.36) 100%); }
-.hero-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--grid-gap); min-height: 100svh; align-content: center; padding: 7rem var(--page-gutter) 4rem; }
+.hero-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--grid-gap); min-height: 100svh; align-content: center; align-items: start; padding: 7rem var(--page-gutter) 4rem; }
 .eyebrow { grid-column: 1 / span 2; align-self: start; margin: 0; color: var(--color-muted); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; }
 .hero-heading { grid-column: 3 / span 7; }
 h1, h2, h3 { font-family: var(--font-display); font-weight: 400; }
@@ -47,13 +47,16 @@ h1 { max-width: 9ch; margin: 0; color: var(--color-white); font-size: clamp(5.5r
 .hero-index span { display: block; margin-top: 0.5rem; font-family: var(--font-body); font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; }
 
 .page-sections { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0 var(--grid-gap); width: min(100% - (2 * var(--page-gutter)), 90rem); margin: 0 auto; }
-.content-section { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--grid-gap); min-height: 70vh; padding: clamp(6rem, 12vw, 11rem) 0; scroll-margin-top: 5rem; }
+.content-section { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--grid-gap); min-height: 70vh; align-items: start; padding: clamp(6rem, 12vw, 11rem) 0; scroll-margin-top: 5rem; }
 .section-kicker { grid-column: 1 / span 2; margin: 0; color: var(--color-muted); font-family: var(--font-display); font-size: 1.5rem; letter-spacing: 0.08em; }
 h2 { grid-column: 3 / span 4; max-width: 9ch; margin: 0; color: var(--color-white); font-size: clamp(4rem, 8vw, 8rem); line-height: 0.82; letter-spacing: 0.01em; }
 .section-lede { grid-column: 7 / -1; max-width: 42rem; margin: 0; color: var(--color-muted); font-size: clamp(1rem, 1.4vw, 1.2rem); line-height: 1.75; }
 .education-list, .skill-groups, .project-grid, .contact-actions { grid-column: 3 / -1; }
 .education-list, .skill-groups { display: grid; gap: 0; margin-top: 2rem; }
 .education-item, .skill-group { padding: 1.5rem 0; background: transparent; }
+.education-item { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: var(--grid-gap); align-items: baseline; }
+.education-item h3 { grid-column: 1 / span 6; }
+.education-institution { grid-column: 7 / -1; margin: 0; color: var(--color-muted); font-size: 1rem; line-height: 1.5; }
 h3 { margin: 0; color: var(--color-white); font-size: clamp(2rem, 3vw, 3.5rem); line-height: 0.9; letter-spacing: 0.02em; }
 .skill-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--grid-gap); }
 .skill-group ul { display: grid; gap: 0.5rem; padding: 0; margin: 1.25rem 0 0; list-style: none; }
@@ -92,7 +95,9 @@ h3 { margin: 0; color: var(--color-white); font-size: clamp(2rem, 3vw, 3.5rem); 
   .site-nav-links { width: 100%; justify-content: space-between; }
   .hero-grid { padding-top: 8rem; }
   h1 { font-size: clamp(4.5rem, 22vw, 7rem); }
-  .hero-image { object-position: center 14%; }
+  .hero-image { object-position: 46% 14%; }
+  .education-item { display: block; }
+  .education-institution { margin-top: 1rem; }
   .content-section { padding: 5rem 0; }
   .contact-actions { align-items: flex-start; flex-direction: column; gap: 1.25rem; }
 }
