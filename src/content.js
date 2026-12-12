@@ -67,7 +67,7 @@ export const content = {
 
   about: {
     heading: 'About',
-    bio: 'I’m Rivu Ghosh, a first-year B.Tech CSE (AI-ML) student building toward a career in machine learning. I learn by building and sharing honest progress through practical projects. I work with Python, NumPy and Matplotlib for numerical work and visualisation, with C, and with Git. I’m also exploring game development with GDScript and I’m a football fan who supports FC Barcelona.',
+    bio: 'I’m Rivu Ghosh, a first-year B.Tech CSE (AI-ML) student building toward a career in machine learning. I learn by building and sharing honest progress through practical projects. I work with Python, NumPy, Matplotlib and Pandas for numerical work and visualisation, with C, and with Git. I’m also exploring game development with GDScript and I’m a football fan who supports FC Barcelona.',
   },
 
   education: {
@@ -84,7 +84,7 @@ export const content = {
     groups: [
       {
         label: 'Comfortable / working with',
-        items: ['Python (with NumPy and Matplotlib)', 'C', 'Git'],
+        items: ['Python (with NumPy, Matplotlib and Pandas)', 'C', 'Git'],
       },
       {
         label: 'Learning',
@@ -116,7 +116,7 @@ export const content = {
         name: 'FIFA-Probability',
         language: 'Python',
         description: 'Simulating the 2026 FIFA World Cup in Python using a custom mathematical model, evaluating predicted tournament progression against real-world performance.',
-        tags: ['Python'],
+        tags: ['Python', 'Pandas', 'NumPy', 'Matplotlib'],
         repo: 'https://github.com/Rivu-Codez/FIFA-Probability',
         screenshot: null,
       },
