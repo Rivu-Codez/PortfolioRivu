@@ -10,8 +10,8 @@ export const content = {
     contact: '05',
   },
   labels: {
-    viewOnGithub: 'View on GitHub',
-    viewOnLinkedin: 'View on LinkedIn',
+    viewOnGithub: 'GitHub',
+    viewOnLinkedin: 'LinkedIn',
     projectTechnologies: 'technologies',
   },
   site: {
@@ -38,12 +38,12 @@ export const content = {
     bubbles: [
       {
         label: 'Education',
-        preview: 'B.Tech CSE (AI-ML), 1st year',
+        preview: 'B.TECH CSE (AI-ML), 1ST YEAR',
         target: 'education',
       },
       {
         label: 'Skills',
-        preview: 'Python (NumPy, Matplotlib, Pandas), C, Git; learning AI tools',
+        preview: 'Python, C programming, Git; Scikit-learn and PyTorch',
         target: 'skills',
       },
       {
@@ -66,15 +66,22 @@ export const content = {
 
   about: {
     heading: 'About',
-    bio: 'I’m Rivu Ghosh, a first-year B.Tech CSE (AI-ML) student building toward a career in machine learning. I learn by building and sharing honest progress through practical projects. I work with Python, NumPy, Matplotlib and Pandas for numerical work and visualisation, with C, and with Git. I’m also exploring game development with GDScript and I’m a football fan who supports FC Barcelona.',
+    bio: [
+      'I’m Rivu Ghosh, a first-year B.Tech Computer Science and Engineering student specialising in Artificial Intelligence and Machine Learning. My goal is a career in machine learning, and I build projects to develop the skills it requires.',
+      'My work so far spans three areas. STEM-Coding-Website is a gamified e-learning platform that helps middle school students in Classes 5 to 8 visualise everyday STEM concepts. Snake-Game-In-C is a Snake game written in C. FIFA-Probability simulates the 2026 FIFA World Cup in Python using a custom mathematical model and compares predicted tournament progression with real-world performance. For that project I used Pandas to clean the data, and I use NumPy and Matplotlib for numerical work and visualisation.',
+      'I manage my work with Git and am currently learning scikit-learn, PyTorch and the mathematics behind machine learning, along with some game development in GDScript.',
+      'I am seeking internship opportunities and hackathon teams where I can contribute, learn from experienced engineers and take on real problems. Outside of technology, I am a football fan and a supporter of FC Barcelona.',
+    ],
   },
 
   education: {
     heading: 'Education',
     entries: [
       {
-        qualification: 'B.Tech CSE (AI-ML), 1st year',
-        institution: 'SRM University, Ramapuram, Chennai',
+        qualification: 'B.TECH CSE (AI-ML), 1ST YEAR',
+        institution: 'SRM Institute of Science and Technology, Ramapuram, Chennai',
+        details: 'I am pursuing a B.Tech in Computer Science and Engineering with a specialisation in Artificial Intelligence and Machine Learning at SRM Institute of Science and Technology, Ramapuram campus, Chennai. Currently in my first year, I am building a strong foundation in programming, mathematics and the sciences, with coursework in Programming for Problem Solving using C, Python-based computational work and Physics. Alongside my classes, I turn what I learn into projects, from a Snake game in C to a World Cup simulation in Python. My focus is on building the skills needed for a career in machine learning.',
+        expectedGraduation: 'Expected graduation: 2030',
       },
     ],
   },
@@ -83,12 +90,12 @@ export const content = {
     heading: 'Skills',
     groups: [
       {
-        label: 'Working With',
-        items: ['Python (with NumPy, Matplotlib and Pandas)', 'C programming language', 'managing workflows using git'],
+        label: 'Working with',
+        items: ['Python (NumPy, Pandas, Matplotlib)', 'C programming', 'Git version control and workflow management'],
       },
       {
         label: 'Learning',
-        items: ['GDScript (preliminary)', 'Mathematics for ML', 'Learning AI Tools'],
+        items: ['Scikit-learn and PyTorch', 'Mathematics for machine learning', 'GDScript (game development fundamentals)'],
       },
     ],
   },
@@ -122,7 +129,7 @@ export const content = {
 
   contact: {
     heading: 'Contact',
-    intro: 'Interested in working with projects or learning together? Reach out',
+    intro: 'I am looking for internship opportunities and hackathon teams to join. If you have a role, a project or a team that could use a motivated machine learning student, I would be glad to hear from you.',
     github: 'https://github.com/Rivu-Codez',
     linkedin: 'https://www.linkedin.com/in/rivu-ghosh-abc2026/',
     emailParts: ['rivughosh2021', '@gmail.com'],
