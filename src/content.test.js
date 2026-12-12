@@ -4,7 +4,9 @@ import { content } from './content.js'
 describe('portfolio content', () => {
   it('contains the agreed profile, skills, education, and contact content', () => {
     expect(content.site.name).toBe('Rivu Ghosh')
-    expect(content.about.bio).toHaveLength(4)
+    expect(content.about.bio).toHaveLength(3)
+    expect(content.about.bio.join(' ')).not.toContain('I manage my work with Git')
+    expect(content.about.bio.join(' ')).not.toContain('I am seeking internship opportunities')
     expect(content.education.entries[0].qualification).toBe('B.TECH CSE (AI-ML), 1ST YEAR')
     expect(content.education.entries[0].institution).toBe('SRM Institute of Science and Technology, Ramapuram, Chennai')
     expect(content.education.entries[0].expectedGraduation).toBe('Expected graduation: 2030')
