@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 
-function OrbitBubbles({ bubbles }) {
+function OrbitBubbles({ bubbles, hint }) {
   const [openLabel, setOpenLabel] = useState(null)
   const [hasInteracted, setHasInteracted] = useState(false)
 
@@ -82,7 +82,7 @@ function OrbitBubbles({ bubbles }) {
       <AnimatePresence>
         {!hasInteracted && (
           <motion.p className="orbit-hint" initial={{ opacity: 1 }} exit={{ opacity: 0 }}>
-            Hover or tap the bubbles
+            {hint}
           </motion.p>
         )}
       </AnimatePresence>

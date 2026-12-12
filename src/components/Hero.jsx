@@ -6,7 +6,7 @@ function Hero() {
   return (
     <section className="hero" aria-labelledby="hero-title">
       <div className="hero-copy">
-        <p className="eyebrow">Portfolio</p>
+        <p className="eyebrow">{content.hero.eyebrow}</p>
         <h1 id="hero-title">{content.site.name}</h1>
         <p className="hero-tagline">{content.site.tagline}</p>
       </div>
@@ -16,14 +16,14 @@ function Hero() {
         <motion.img
           className="portrait"
           src={content.site.portrait}
-          alt="Portrait of Rivu Ghosh"
+          alt={content.site.portraitAlt}
           initial={{ opacity: 0, scale: 0.94 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.6, ease: 'easeOut' }}
         />
       </div>
 
-      <OrbitBubbles bubbles={content.hero.bubbles} />
+      <OrbitBubbles bubbles={content.hero.bubbles} hint={content.hero.interactionHint} />
     </section>
   )
 }
