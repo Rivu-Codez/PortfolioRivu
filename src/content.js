@@ -2,12 +2,26 @@
 // Add or update content here without changing the component files.
 
 export const content = {
+  sectionNumbers: {
+    about: '01',
+    education: '02',
+    skills: '03',
+    projects: '04',
+    contact: '05',
+  },
+  labels: {
+    projectScreenshotPlaceholder: 'Screenshot coming later',
+    viewOnGithub: 'View on GitHub',
+    viewOnLinkedin: 'View on LinkedIn',
+    projectTechnologies: 'technologies',
+  },
   site: {
     name: 'Rivu Ghosh',
     title: 'Rivu Ghosh – Portfolio',
     description: 'Rivu Ghosh — first-year CSE (AI-ML) student building toward machine learning.',
     tagline: 'First-year CSE (AI-ML) student building toward machine learning.',
     portrait: '/Rivu-Photo.jpeg',
+    portraitAlt: 'Portrait of Rivu Ghosh',
   },
 
   navigation: [
@@ -19,6 +33,7 @@ export const content = {
   ],
 
   hero: {
+    eyebrow: 'Portfolio',
     interactionHint: 'Hover or tap the bubbles',
     bubbles: [
       {
@@ -109,6 +124,7 @@ export const content = {
 
   contact: {
     heading: 'Contact',
+    intro: 'Interested in talking about projects, learning or machine learning? Reach out.',
     github: 'https://github.com/Rivu-Codez',
     linkedin: 'https://www.linkedin.com/in/rivu-ghosh-abc2026/',
     emailParts: ['rivughosh2021', '@gmail.com'],
