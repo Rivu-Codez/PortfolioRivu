@@ -19,7 +19,7 @@ export const content = {
     title: 'Rivu Ghosh – Portfolio',
     description: 'Rivu Ghosh — first-year CSE (AI-ML) student building toward machine learning.',
     tagline: 'First-year CSE (AI-ML) student building toward machine learning.',
-    portrait: '/Rivu-Photo.jpeg',
+    portrait: `${import.meta.env.BASE_URL}Rivu-Photo.jpeg`,
     portraitAlt: 'Portrait of Rivu Ghosh',
   },
 
