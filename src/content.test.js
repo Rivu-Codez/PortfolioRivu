@@ -11,8 +11,8 @@ describe('portfolio content', () => {
     expect(content.contact.linkedin).toBe('https://www.linkedin.com/in/rivu-ghosh-abc2026/')
   })
 
-  it('keeps project screenshot slots empty until screenshots are supplied', () => {
+  it('keeps the project list focused on project details and links', () => {
     expect(content.projects.items).toHaveLength(3)
-    expect(content.projects.items.every((project) => project.screenshot === null)).toBe(true)
+    expect(content.projects.items.every((project) => !('screenshot' in project))).toBe(true)
   })
 })
