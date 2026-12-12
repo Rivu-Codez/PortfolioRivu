@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import App from './App.jsx'
 
@@ -8,17 +8,12 @@ describe('App', () => {
     expect(screen.getByRole('heading', { name: 'Rivu Ghosh' })).toBeInTheDocument()
   })
 
-  it('opens a bubble preview on click and closes it with Escape', async () => {
+  it('renders the cinematic hero CTA and portrait', () => {
     render(<App />)
-    const educationBubble = screen.getAllByRole('button', { name: 'Open Education preview' })[0]
 
-    fireEvent.click(educationBubble)
-    expect(screen.getByRole('status')).toHaveTextContent('B.Tech CSE (AI-ML), 1st year')
-
-    fireEvent.keyDown(window, { key: 'Escape' })
-    await waitFor(() => {
-      expect(screen.queryByRole('status')).not.toBeInTheDocument()
-    })
+    expect(screen.getByRole('img', { name: 'Portrait of Rivu Ghosh' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'View selected work' })).toHaveAttribute('href', '#projects')
+    expect(screen.queryByRole('button', { name: 'Open Education preview' })).not.toBeInTheDocument()
   })
 
   it('renders the three project GitHub links and contact links without exposing the email address', () => {
