@@ -69,8 +69,7 @@ export const content = {
     bio: [
       'I’m Rivu Ghosh, a first-year B.Tech Computer Science and Engineering student specialising in Artificial Intelligence and Machine Learning. My goal is a career in machine learning, and I build projects to develop the skills it requires.',
       'My work so far spans three areas. STEM-Coding-Website is a gamified e-learning platform that helps middle school students in Classes 5 to 8 visualise everyday STEM concepts. Snake-Game-In-C is a Snake game written in C. FIFA-Probability simulates the 2026 FIFA World Cup in Python using a custom mathematical model and compares predicted tournament progression with real-world performance. For that project I used Pandas to clean the data, and I use NumPy and Matplotlib for numerical work and visualisation.',
-      'I manage my work with Git and am currently learning scikit-learn, PyTorch and the mathematics behind machine learning, along with some game development in GDScript.',
-      'I am seeking internship opportunities and hackathon teams where I can contribute, learn from experienced engineers and take on real problems. Outside of technology, I am a football fan and a supporter of FC Barcelona.',
+      'Outside of technology, I am a football fan and a supporter of FC Barcelona.',
     ],
   },
 
