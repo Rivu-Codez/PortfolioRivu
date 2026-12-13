@@ -11,7 +11,10 @@ describe('App', () => {
   it('renders the cinematic hero CTA and portrait', () => {
     render(<App />)
 
-    expect(screen.getByRole('img', { name: 'Portrait of Rivu Ghosh' })).toBeInTheDocument()
+    const portrait = screen.getByRole('img', { name: 'Portrait of Rivu Ghosh' })
+
+    expect(portrait).toBeInTheDocument()
+    expect(portrait.closest('.portrait')).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'View selected work' })).toHaveAttribute('href', '#projects')
     expect(screen.queryByRole('button', { name: 'Open Education preview' })).not.toBeInTheDocument()
   })
