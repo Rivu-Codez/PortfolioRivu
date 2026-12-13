@@ -33,8 +33,17 @@ export const content = {
 
   hero: {
     eyebrow: 'Portfolio',
-    ctaLabel: 'View selected work',
+    ctaLabel: 'Explore my work',
+    contactLabel: 'Contact me',
+    scrollLabel: 'Scroll',
     interactionHint: 'Hover or tap the bubbles',
+    tiles: [
+      { label: '01', title: 'Who I am', target: 'about' },
+      { label: '02', title: 'Where I’m learning', target: 'education' },
+      { label: '03', title: 'What I work with', target: 'skills' },
+      { label: '04', title: 'What I’ve built', target: 'projects' },
+      { label: '05', title: 'Let’s talk', target: 'contact' },
+    ],
     bubbles: [
       {
         label: 'Education',
