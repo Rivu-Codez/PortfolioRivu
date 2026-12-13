@@ -26,6 +26,8 @@ describe('App', () => {
       '#projects',
       '#contact',
     ])
+    expect(screen.queryByText('01 / 05')).not.toBeInTheDocument()
+    expect(screen.queryByText('Scroll')).not.toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Open Education preview' })).not.toBeInTheDocument()
   })
 
