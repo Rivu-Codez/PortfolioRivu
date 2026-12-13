@@ -1,5 +1,5 @@
-import { render, screen } from '@testing-library/react'
-import { describe, expect, it } from 'vitest'
+import { fireEvent, render, screen } from '@testing-library/react'
+import { describe, expect, it, vi } from 'vitest'
 import App from './App.jsx'
 
 describe('App', () => {
@@ -52,5 +52,16 @@ describe('App', () => {
       'https://github.com/Rivu-Codez/FIFA-Probability',
     ])
     expect(document.body.innerHTML).not.toContain('rivughosh2021@gmail.com')
+  })
+
+  it('opens the obfuscated email address through a temporary mail link', () => {
+    render(<App />)
+    const clickSpy = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {})
+
+    fireEvent.click(screen.getByRole('button', { name: 'Email me' }))
+
+    expect(clickSpy).toHaveBeenCalled()
+    expect(document.body.innerHTML).not.toContain('rivughosh2021@gmail.com')
+    clickSpy.mockRestore()
   })
 })
