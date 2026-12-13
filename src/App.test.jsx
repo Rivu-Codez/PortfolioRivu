@@ -29,6 +29,12 @@ describe('App', () => {
     expect(screen.queryByRole('button', { name: 'Open Education preview' })).not.toBeInTheDocument()
   })
 
+  it('does not render an expected graduation line', () => {
+    render(<App />)
+
+    expect(screen.queryByText('Expected graduation: 2030')).not.toBeInTheDocument()
+  })
+
   it('renders the three project GitHub links and contact links without exposing the email address', () => {
     render(<App />)
 

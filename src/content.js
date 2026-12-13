@@ -89,7 +89,6 @@ export const content = {
         qualification: 'B.TECH CSE (AI-ML), 1ST YEAR',
         institution: 'SRM Institute of Science and Technology, Ramapuram, Chennai',
         details: 'I am pursuing a B.Tech in Computer Science and Engineering with a specialisation in Artificial Intelligence and Machine Learning at SRM Institute of Science and Technology, Ramapuram campus, Chennai. Currently in my first year, I am building a strong foundation in programming, mathematics and the sciences, with coursework in Programming for Problem Solving using C, Python-based computational work and Physics. Alongside my classes, I turn what I learn into projects, from a Snake game in C to a World Cup simulation in Python. My focus is on building the skills needed for a career in machine learning.',
-        expectedGraduation: 'Expected graduation: 2030',
       },
     ],
   },
