@@ -58,9 +58,6 @@ h1 { max-width: 9ch; margin: 0; color: var(--text); font-size: clamp(5.5rem, 13v
 .hero-text-link:hover span { transform: translate(0.2rem, -0.2rem); }
 .hero-contact-link { display: inline-flex; min-height: 3rem; align-items: center; padding: 0.7rem 1.3rem; border: 1px solid var(--cobalt-light); border-radius: 999px; color: var(--offwhite); font-weight: 700; text-decoration: none; transition: background 180ms ease, color 180ms ease, transform 180ms ease; }
 .hero-contact-link:hover { color: var(--text); background: var(--cobalt); transform: translateY(-2px); }
-.hero-meta { grid-column: 10 / -1; align-self: end; justify-self: end; display: flex; align-items: flex-end; flex-direction: column; gap: 1.25rem; }
-.hero-index { margin: 0; color: var(--text-muted); font-family: var(--font-display); font-size: 1.5rem; font-variant-numeric: lining-nums; letter-spacing: 0.08em; text-align: right; }
-.hero-scroll-cue { color: var(--cobalt-light); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; writing-mode: vertical-rl; }
 
 .hero-tiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); width: 100%; }
 .hero-tile { position: relative; display: flex; min-height: 8rem; flex-direction: column; justify-content: space-between; gap: 1rem; padding: 1.5rem var(--page-gutter) 1.25rem 1.5rem; text-decoration: none; transition: transform 180ms ease; }
@@ -119,8 +116,6 @@ h3 { margin: 0; color: var(--color-white); font-size: clamp(2rem, 3vw, 3.5rem); 
   .hero-grid { align-content: end; padding-bottom: max(5rem, calc(4rem + env(safe-area-inset-bottom))); }
   .eyebrow { grid-column: 1 / -1; }
   .hero-heading { grid-column: 1 / -1; }
-  .hero-meta { grid-column: 1 / -1; justify-self: end; margin-top: 3rem; }
-  .hero-index { text-align: right; }
   .hero-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero-tile { min-height: 7rem; padding-left: var(--page-gutter); }
   .section-kicker, h2, .section-lede, .education-list, .skill-groups, .project-grid, .contact-actions { grid-column: 1 / -1; }
@@ -137,7 +132,6 @@ h3 { margin: 0; color: var(--color-white); font-size: clamp(2rem, 3vw, 3.5rem); 
   .hero-tagline { max-width: 21rem; }
   .portrait-image { object-position: 40% 14%; }
   .hero-actions { align-items: flex-start; flex-direction: column; gap: 1.25rem; }
-  .hero-meta { margin-top: 2rem; }
   .education-item { display: block; }
   .education-institution { margin-top: 1rem; }
   .content-section { padding: 5rem 0; }
