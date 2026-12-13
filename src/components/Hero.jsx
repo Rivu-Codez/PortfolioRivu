@@ -1,18 +1,11 @@
-import { motion } from 'framer-motion'
 import { content } from '../content.js'
+import Portrait from './Portrait.jsx'
 
 function Hero() {
   return (
     <section className="hero" aria-labelledby="hero-title">
       <div className="hero-media">
-        <motion.img
-          className="hero-image"
-          src={content.site.portrait}
-          alt={content.site.portraitAlt}
-          initial={{ opacity: 0, scale: 1.04 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, ease: 'easeOut' }}
-        />
+        <Portrait src={content.site.portrait} alt={content.site.portraitAlt} />
       </div>
       <div className="hero-overlay" aria-hidden="true" />
       <div className="hero-grid">
