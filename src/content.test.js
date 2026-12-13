@@ -9,7 +9,7 @@ describe('portfolio content', () => {
     expect(content.about.bio.join(' ')).not.toContain('I am seeking internship opportunities')
     expect(content.education.entries[0].qualification).toBe('B.TECH CSE (AI-ML), 1ST YEAR')
     expect(content.education.entries[0].institution).toBe('SRM Institute of Science and Technology, Ramapuram, Chennai')
-    expect(content.education.entries[0].expectedGraduation).toBe('Expected graduation: 2030')
+    expect(content.education.entries[0]).not.toHaveProperty('expectedGraduation')
     expect(content.skills.groups[0].items).toEqual(['Python (NumPy, Pandas, Matplotlib)', 'C programming', 'Git version control and workflow management'])
     expect(content.skills.groups[0].label).toBe('Working with')
     expect(content.skills.groups[1].items).toEqual(['Scikit-learn and PyTorch', 'Mathematics for machine learning', 'GDScript (game development fundamentals)'])
