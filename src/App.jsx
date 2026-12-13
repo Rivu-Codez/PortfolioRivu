@@ -1,4 +1,5 @@
 import Hero from './components/Hero.jsx'
+import HeroTiles from './components/HeroTiles.jsx'
 import About from './components/About.jsx'
 import Contact from './components/Contact.jsx'
 import Education from './components/Education.jsx'
@@ -12,6 +13,7 @@ function App() {
     <main id="top">
       <Navigation />
       <Hero />
+      <HeroTiles />
       <div className="page-sections">
         <About />
         <Education />

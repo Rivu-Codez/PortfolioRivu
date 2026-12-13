@@ -15,7 +15,17 @@ describe('App', () => {
 
     expect(portrait).toBeInTheDocument()
     expect(portrait.closest('.portrait')).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'View selected work' })).toHaveAttribute('href', '#projects')
+    expect(screen.getByRole('link', { name: /Explore my work/ })).toHaveAttribute('href', '#projects')
+    expect(screen.getByRole('link', { name: 'Contact me' })).toHaveAttribute('href', '#contact')
+    const sectionTiles = screen.getByRole('navigation', { name: 'Explore portfolio sections' })
+    expect(sectionTiles.querySelectorAll('a')).toHaveLength(5)
+    expect([...sectionTiles.querySelectorAll('a')].map((link) => link.getAttribute('href'))).toEqual([
+      '#about',
+      '#education',
+      '#skills',
+      '#projects',
+      '#contact',
+    ])
     expect(screen.queryByRole('button', { name: 'Open Education preview' })).not.toBeInTheDocument()
   })
 
