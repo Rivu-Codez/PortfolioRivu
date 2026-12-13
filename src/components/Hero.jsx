@@ -20,10 +20,6 @@ function Hero() {
             <a className="hero-contact-link" href="#contact">{content.hero.contactLabel}</a>
           </div>
         </div>
-        <div className="hero-meta">
-          <p className="hero-index">01 / 05</p>
-          <span className="hero-scroll-cue">{content.hero.scrollLabel}</span>
-        </div>
       </div>
     </section>
   )

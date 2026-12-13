@@ -35,7 +35,6 @@ export const content = {
     eyebrow: 'Portfolio',
     ctaLabel: 'Explore my work',
     contactLabel: 'Contact me',
-    scrollLabel: 'Scroll',
     interactionHint: 'Hover or tap the bubbles',
     tiles: [
       { label: '01', title: 'Who I am', target: 'about' },
