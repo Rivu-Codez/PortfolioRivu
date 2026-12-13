@@ -6,7 +6,7 @@ This file is the agreed plan from the design interview. Give Codex the **Goal** 
 
 ## 1. Goal (paste this into `/goal`)
 
-> Build and deploy a personal portfolio website for Rivu Ghosh, a first-year B.Tech CSE (AI-ML) student aiming for Machine Learning roles. It uses React + Vite (plain JavaScript) and Framer Motion, is hosted on GitHub Pages, has a jet-black / deep-purple / electric-cyan theme, and has an interactive hero (centred portrait with five orbiting bubbles) followed by About, Education, Skills, Projects and Contact sections. All text lives in a single `src/content.js` file so a beginner can edit the site without touching component code. The goal is complete when every item in the Definition of Done (section 10) passes.
+> Build and deploy a personal portfolio website for Rivu Ghosh, a first-year B.Tech CSE (AI-ML) student aiming for Machine Learning roles. It uses React + Vite (plain JavaScript) and Framer Motion, is hosted on GitHub Pages, and has a black-and-white editorial look with a lime accent. The full-screen portrait hero is followed by About, Education, Skills, Projects and Contact sections. All text lives in a single `src/content.js` file so a beginner can edit the site without touching component code. The goal is complete when every item in the Definition of Done (section 10) passes.
 
 ---
 
@@ -21,23 +21,22 @@ This file is the agreed plan from the design interview. Give Codex the **Goal** 
 
 ## 3. Visual design
 
-**Mood:** bold and creative, with animation.
+**Mood:** bold, cinematic and editorial, with restrained motion.
 
 **Colour roles (use CSS variables so they are easy to change):**
 
 | Role | Colour | Used for |
 |---|---|---|
-| Background | Jet black (`#050505`-ish) | Page background |
-| Surface / glow | Deep purple (`#2a0a4a`-ish range) | Card surfaces, gradients, the glow behind the portrait |
-| Interactive accent | Electric cyan (`#00e5ff`-ish) | Links, buttons, orbit bubbles, hover states **only** |
+| Background | Near-black (`#050505`) | Page background and hero |
 | Text | Near-white / soft grey | Body and headings |
+| Accent | Lime (`#b8ff2c`) | Primary action and selected visual details |
 
-Cyan stays rare so it always signals "you can interact with this". Check text contrast meets WCAG AA.
+The site intentionally uses no purple or cyan. Lime is used sparingly against the black-and-white foundation. Check text contrast meets WCAG AA.
 
 **Typography:** one bold display font for the name and headings, one clean readable font for body text (load from Google Fonts or self-host; keep it to two families).
 
 **Motion:**
-- Hero: orbit animation and hover/tap interactions.
+- Hero: a restrained portrait fade-in.
 - Rest of the page: tasteful scroll-triggered fade/slide-in for sections, and a small lift on project cards when hovered.
 - **Respect `prefers-reduced-motion`:** when set, turn off the orbit movement and scroll animations (show everything statically).
 - No heavy effects (no custom cursor, no parallax, no page transitions).
@@ -77,41 +76,35 @@ Top navigation (sticky, minimal): links to About, Education, Skills, Projects, C
 ### 4.1 Hero (first screen)
 
 Layout:
-- **Name "Rivu Ghosh"** in large type at the **top left**.
+- **Name "Rivu Ghosh"** in large display type over the hero image.
 - **Tagline directly below it:** *"First-year CSE (AI-ML) student building toward machine learning."*
-- **Portrait photo in the centre of the screen**, cropped to a circle with a purple/cyan glow.
-- **Five bubbles orbit the portrait:** Education, Skills, Projects, Contact, Interests.
-- A small hint, *"Hover or tap the bubbles"*, which fades out after the visitor's first interaction.
-
-Bubble behaviour:
-- **Desktop:** hovering a bubble opens a short preview card near it. The card has a "See more" link that smooth-scrolls to the matching section (Interests has no section, so it has no link).
-- **Mobile / touch:** tapping a bubble toggles its card; tapping elsewhere closes it. Use a smaller orbit radius so everything fits on a phone screen.
-- **Keyboard and screen readers:** bubbles are focusable buttons with labels; Enter/Space opens the card; Esc closes it.
-- Orbit pauses while a card is open.
-
-Bubble card contents (all text comes from `content.js`):
-
-| Bubble | Preview card shows |
-|---|---|
-| Education | B.Tech CSE (AI-ML), 1st year |
-| Skills | Python (NumPy, Matplotlib), C, Git; GDScript (learning) |
-| Projects | The three project names |
-| Contact | GitHub, LinkedIn, Email me |
-| Interests | Football fan |
+- **Portrait photo** fills the viewport as a monochrome background image, with a dark overlay for legibility.
+- A lime primary action links to the Projects section.
+- The lower-right status reads *"01 / 05 Machine learning in progress"*.
 
 ### 4.2 About
-Short bio (draft in section 6), optionally beside a smaller version of the photo.
+The About section uses three short paragraphs:
+
+> I’m Rivu Ghosh, a first-year B.Tech Computer Science and Engineering student specialising in Artificial Intelligence and Machine Learning. My goal is a career in machine learning, and I build projects to develop the skills it requires.
+
+> My work so far spans three areas. STEM-Coding-Website is a gamified e-learning platform that helps middle school students in Classes 5 to 8 visualise everyday STEM concepts. Snake-Game-In-C is a Snake game written in C. FIFA-Probability simulates the 2026 FIFA World Cup in Python using a custom mathematical model and compares predicted tournament progression with real-world performance. For that project I used Pandas to clean the data, and I use NumPy and Matplotlib for numerical work and visualisation.
+
+> Outside of technology, I am a football fan and a supporter of FC Barcelona.
 
 ### 4.3 Education
-Shows **B.Tech CSE (AI-ML), 1st year.** Rivu has chosen to publish only this (no college name, graduation year or school details). Keep the layout so more entries (college, activities, certificates) can be added later just by adding items to the content file.
+Shows **B.TECH CSE (AI-ML), 1ST YEAR** at **SRM Institute of Science and Technology, Ramapuram, Chennai**, followed by:
+
+> I am pursuing a B.Tech in Computer Science and Engineering with a specialisation in Artificial Intelligence and Machine Learning at SRM Institute of Science and Technology, Ramapuram campus, Chennai. Currently in my first year, I am building a strong foundation in programming, mathematics and the sciences, with coursework in Programming for Problem Solving using C, Python-based computational work and Physics. Alongside my classes, I turn what I learn into projects, from a Snake game in C to a World Cup simulation in Python. My focus is on building the skills needed for a career in machine learning.
+
+Expected graduation: 2030.
 
 ### 4.4 Skills
 Grouped honestly, **no percentage bars or star ratings:**
-- **Comfortable / working with:** Python (NumPy, Matplotlib), C, Git
-- **Learning:** GDScript (preliminary)
+- **Working with:** Python (NumPy, Pandas, Matplotlib), C programming, Git version control and workflow management
+- **Learning:** Scikit-learn and PyTorch, Mathematics for machine learning, GDScript (game development fundamentals)
 
 ### 4.5 Projects
-Three cards, each with: project name, short description, language/tech tags, and a **GitHub link**. Each card also has an **optional screenshot slot**: if an image is provided it is shown, otherwise a clean styled placeholder is shown. Cards lift slightly on hover.
+Three text-led cards, each with a project name, short description, language/technology tags where relevant, and a **GitHub link**. The current site does not display screenshot sections or image placeholders. Cards lift slightly on hover.
 
 | Project | Language | Description (from his GitHub) | Repo |
 |---|---|---|---|
@@ -122,6 +115,10 @@ Three cards, each with: project name, short description, language/tech tags, and
 Description wording may be lightly tidied for grammar, but must not claim anything beyond what is stated above.
 
 ### 4.6 Contact
+Intro text:
+
+> I am looking for internship opportunities and hackathon teams to join. If you have a role, a project or a team that could use a motivated machine learning student, I would be glad to hear from you.
+
 Three buttons:
 - **GitHub:** https://github.com/Rivu-Codez
 - **LinkedIn:** https://www.linkedin.com/in/rivu-ghosh-abc2026/
@@ -133,18 +130,24 @@ Footer: a one-line copyright with his name and the year.
 
 ## 5. Skills list (for the content file)
 
-- Python (with NumPy and Matplotlib)
-- C
-- Git
-- GDScript (preliminary, learning)
+- **Working with**
+  - Python (NumPy, Pandas, Matplotlib)
+  - C programming
+  - Git version control and workflow management
+- **Learning**
+  - Scikit-learn and PyTorch
+  - Mathematics for machine learning
+  - GDScript (game development fundamentals)
 
 ---
 
 ## 6. Draft bio (goes in `content.js`)
 
-> Hi, I'm Rivu Ghosh, a first-year B.Tech CSE (AI-ML) student working toward a career in machine learning. I learn by building, and my projects so far are STEM-Coding-Website, Snake-Game-In-C and FIFA-Probability. I work in Python with NumPy and Matplotlib for numerical work and visualisation, in C, and with Git, and I'm exploring game development with GDScript. I'm also a football fan.
-
-Note: the NumPy/Matplotlib sentence is deliberately generic. Replace it with specifics (what each tool was used for in his projects) once Rivu supplies them. Do not invent details.
+> I’m Rivu Ghosh, a first-year B.Tech Computer Science and Engineering student specialising in Artificial Intelligence and Machine Learning. My goal is a career in machine learning, and I build projects to develop the skills it requires.
+>
+> My work so far spans three areas. STEM-Coding-Website is a gamified e-learning platform that helps middle school students in Classes 5 to 8 visualise everyday STEM concepts. Snake-Game-In-C is a Snake game written in C. FIFA-Probability simulates the 2026 FIFA World Cup in Python using a custom mathematical model and compares predicted tournament progression with real-world performance. For that project I used Pandas to clean the data, and I use NumPy and Matplotlib for numerical work and visualisation.
+>
+> Outside of technology, I am a football fan and a supporter of FC Barcelona.
 
 ---
 
@@ -156,7 +159,7 @@ Note: the NumPy/Matplotlib sentence is deliberately generic. Replace it with spe
   - Set up deployment with a GitHub Actions workflow that builds and publishes on every push to `main`, and explain the one-time GitHub setting needed (Settings → Pages → Source: GitHub Actions).
   - Make sure refreshing or deep-linking does not 404 (use anchor/hash navigation within a single page, no client-side router needed).
 - **Responsive:** works from about 360 px phone width to large desktop. Test the hero orbit on small screens.
-- **Performance:** optimise the portrait (WebP, roughly 200 KB or less, sensible dimensions). Lazy-load below-the-fold images. No tracking scripts or ads.
+- **Performance:** keep the portrait asset in `public/` at a sensible size. Lazy-load below-the-fold images. No tracking scripts or ads.
 - **Accessibility:** semantic HTML, alt text on images, visible focus states, keyboard-operable bubbles, `prefers-reduced-motion` respected, sufficient colour contrast.
 - **SEO basics:** page title ("Rivu Ghosh – Portfolio" or similar), meta description, Open Graph and Twitter-card tags, favicon, and a social preview image (see section 3A, rule 2).
 
@@ -170,7 +173,7 @@ Rivu is a first-year student and must be able to edit this site later on his own
 2. **Colours and fonts in one place** (CSS variables at the top of a single stylesheet), with comments.
 3. **Small, single-purpose components** with plain names (`Hero`, `OrbitBubbles`, `About`, `Education`, `Skills`, `Projects`, `Contact`, `Footer`) and short plain-language comments explaining what each part does and which values are safe to change.
 4. **No clever abstractions.** Prefer readable, slightly repetitive code over compact tricks.
-5. **Photo and project screenshots in `public/images/`**, referenced by file name from `content.js`. Replacing the photo should mean replacing one file.
+5. **Photo in `public/`**, referenced by the base-aware path in `content.js`. Replacing the photo should mean replacing one file. Project screenshots are not currently displayed.
 6. **A `README.md` titled "How to edit this site"** covering, step by step with examples: running the site locally, changing the bio, adding a project, swapping the photo, changing colours, adding a screenshot to a project card, and how to publish changes (commit and push, then the site updates).
 
 ---
@@ -179,7 +182,7 @@ Rivu is a first-year student and must be able to edit this site later on his own
 
 ```
 portfolio/
-  public/images/            # portrait + project screenshots
+  public/                   # portrait and other public assets
   src/
     content.js              # ALL text and links live here
     styles.css              # colour variables, fonts, global styles
@@ -224,14 +227,11 @@ portfolio/
 
 ## 11. Open items (to fill in later – do not guess)
 
-1. **Photo:** Rivu has a photo; place it at `public/images/portrait.webp` (or give Codex the file). Until then, use a neutral placeholder circle.
-2. **Resume:** not ready. Leave out the nav button. When a PDF exists, put it in `public/` and add the button back.
-3. **NumPy/Matplotlib specifics for the bio:** to be supplied by Rivu (what he used each tool for).
-4. **Project screenshots / charts:** optional; add later by dropping image files into `public/images/` and naming them in `content.js`.
-5. **Education details beyond "1st year"**, plus any activities, certificates or hackathons: to be added later if he chooses.
-6. **Custom domain:** not planned yet; can be added later without rebuilding.
-7. **Interests bubble:** currently just "Football fan". A favourite club or team can be added later.
-8. **Social preview image (1200×630):** Codex can generate a simple one in the site's style (dark background, name, tagline). Rivu can replace it later with a screenshot of the hero.
+1. **Resume:** not ready. Leave out the nav button. When a PDF exists, put it in `public/` and add the button back.
+2. **Project screenshots / charts:** not currently displayed; they can be added later if Rivu decides they improve the project cards.
+3. **Education details beyond the current first-year entry**, plus any activities, certificates or hackathons: to be added later if he chooses.
+4. **Custom domain:** not planned yet; can be added later without rebuilding.
+5. **Social preview image (1200×630):** the current preview is text-only with a dark background, name and tagline. Rivu can replace it later with a photo-based version.
 
 ---
 
