@@ -13,6 +13,7 @@ export const content = {
     viewOnGithub: 'GitHub',
     viewOnLinkedin: 'LinkedIn',
     projectTechnologies: 'technologies',
+    screenshotComingSoon: 'Screenshot coming soon',
   },
   site: {
     name: 'Rivu Ghosh',

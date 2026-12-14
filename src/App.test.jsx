@@ -44,6 +44,12 @@ describe('App', () => {
     expect(screen.getAllByRole('link', { name: 'GitHub' })).toHaveLength(4)
     const projects = screen.getByRole('region', { name: 'Projects' })
     expect(projects.querySelectorAll('.project-card')).toHaveLength(3)
+    expect(projects.querySelectorAll('.project-card-visual')).toHaveLength(3)
+    expect([...projects.querySelectorAll('.project-card-visual span')].map((label) => label.textContent)).toEqual([
+      'Screenshot coming soon',
+      'Screenshot coming soon',
+      'Screenshot coming soon',
+    ])
     expect(projects.querySelectorAll('.project-tags')).toHaveLength(3)
     expect(projects.querySelectorAll('.project-tags--empty')).toHaveLength(2)
     expect([...projects.querySelectorAll('.project-card .text-link')].map((link) => link.getAttribute('href'))).toEqual([
