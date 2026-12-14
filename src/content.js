@@ -11,6 +11,7 @@ export const content = {
   },
   labels: {
     viewOnGithub: 'GitHub',
+    projectViewOnGithub: 'View on GitHub',
     viewOnLinkedin: 'LinkedIn',
     projectTechnologies: 'technologies',
   },

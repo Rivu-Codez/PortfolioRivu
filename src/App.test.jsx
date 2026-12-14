@@ -41,12 +41,14 @@ describe('App', () => {
     render(<App />)
 
     expect(screen.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute('href', 'https://www.linkedin.com/in/rivu-ghosh-abc2026/')
-    expect(screen.getAllByRole('link', { name: 'GitHub' })).toHaveLength(4)
+    expect(screen.getByRole('link', { name: 'GitHub' })).toHaveAttribute('href', 'https://github.com/Rivu-Codez')
+    expect(screen.getAllByRole('link', { name: 'View on GitHub' })).toHaveLength(3)
     const projects = screen.getByRole('region', { name: 'Projects' })
-    expect(projects.querySelectorAll('.project-card')).toHaveLength(3)
+    expect(projects.querySelectorAll('.project-column')).toHaveLength(3)
+    expect(projects.querySelectorAll('.project-card, .project-card-visual')).toHaveLength(0)
     expect(projects.querySelectorAll('.project-tags')).toHaveLength(3)
     expect(projects.querySelectorAll('.project-tags--empty')).toHaveLength(2)
-    expect([...projects.querySelectorAll('.project-card .text-link')].map((link) => link.getAttribute('href'))).toEqual([
+    expect([...projects.querySelectorAll('.project-column .text-link')].map((link) => link.getAttribute('href'))).toEqual([
       'https://github.com/Rivu-Codez/STEM-Coding-Website',
       'https://github.com/Rivu-Codez/Snake-Game-In-C',
       'https://github.com/Rivu-Codez/FIFA-Probability',
