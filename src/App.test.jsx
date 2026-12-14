@@ -3,6 +3,13 @@ import { describe, expect, it, vi } from 'vitest'
 import App from './App.jsx'
 
 describe('App', () => {
+  const mockScrollFrame = () => vi.spyOn(window, 'requestAnimationFrame').mockImplementation((callback) => {
+    callback()
+    return 0
+  })
+
+  const setScrollY = (value) => Object.defineProperty(window, 'scrollY', { configurable: true, value })
+
   it('renders without crashing', () => {
     render(<App />)
     expect(screen.getByRole('heading', { name: 'Rivu Ghosh' })).toBeInTheDocument()
@@ -65,5 +72,54 @@ describe('App', () => {
     expect(clickSpy).toHaveBeenCalled()
     expect(document.body.innerHTML).not.toContain('rivughosh2021@gmail.com')
     clickSpy.mockRestore()
+  })
+
+  it('hides the nav after scrolling down past the threshold', () => {
+    const frameSpy = mockScrollFrame()
+    setScrollY(0)
+    render(<App />)
+    const nav = screen.getByRole('navigation', { name: 'Primary navigation' })
+
+    setScrollY(120)
+    fireEvent.scroll(window)
+
+    expect(nav).toHaveClass('site-nav--hidden')
+    frameSpy.mockRestore()
+  })
+
+  it('shows the nav when scrolling up or returning to the top', () => {
+    const frameSpy = mockScrollFrame()
+    setScrollY(0)
+    render(<App />)
+    const nav = screen.getByRole('navigation', { name: 'Primary navigation' })
+
+    setScrollY(120)
+    fireEvent.scroll(window)
+    expect(nav).toHaveClass('site-nav--hidden')
+
+    setScrollY(100)
+    fireEvent.scroll(window)
+    expect(nav).not.toHaveClass('site-nav--hidden')
+
+    setScrollY(0)
+    fireEvent.scroll(window)
+    expect(nav).not.toHaveClass('site-nav--hidden')
+    frameSpy.mockRestore()
+  })
+
+  it('shows the nav when one of its links receives focus', () => {
+    const frameSpy = mockScrollFrame()
+    setScrollY(0)
+    render(<App />)
+    const nav = screen.getByRole('navigation', { name: 'Primary navigation' })
+    const aboutLink = screen.getByRole('link', { name: 'About' })
+
+    setScrollY(120)
+    fireEvent.scroll(window)
+    expect(nav).toHaveClass('site-nav--hidden')
+
+    fireEvent.focusIn(aboutLink)
+    expect(nav).not.toHaveClass('site-nav--hidden')
+    frameSpy.mockRestore()
   })
 })
