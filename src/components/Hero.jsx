@@ -11,7 +11,6 @@ function Hero() {
       </div>
       <div className="hero-overlay" aria-hidden="true" />
       <div className="hero-grid">
-        <p className="eyebrow">{content.hero.eyebrow}</p>
         <div className="hero-heading">
           <h1 id="hero-title">{content.site.name}</h1>
           <p className="hero-tagline">{taglineLead} toward <span>{taglineAccent}</span></p>
