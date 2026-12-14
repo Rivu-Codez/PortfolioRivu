@@ -158,7 +158,8 @@ h3 { margin: 0; color: var(--color-white); font-size: clamp(2rem, 3vw, 3.5rem); 
   .hero-grid { padding-top: 8rem; }
   h1 { font-size: clamp(4rem, 20vw, 5.75rem); }
   .hero-tagline { max-width: 21rem; }
-  .portrait-image { object-position: 34% 10%; }
+  .hero-media { inset: 8rem 0 0; }
+  .portrait-image { object-position: 50% 0%; transform: scale(1.08); transform-origin: center top; }
   .hero-actions { align-items: flex-start; flex-direction: column; gap: 1.25rem; }
   .education-item { display: block; }
   .education-institution { margin-top: 1rem; }
