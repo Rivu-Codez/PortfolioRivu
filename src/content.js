@@ -17,6 +17,8 @@ export const content = {
   },
   site: {
     name: 'Rivu Ghosh',
+    navigationLabel: 'Portfolio',
+    navigationAriaLabel: 'Rivu Ghosh, portfolio home',
     title: 'Rivu Ghosh – Portfolio',
     description: 'Rivu Ghosh — first-year CSE (AI-ML) student building toward machine learning.',
     tagline: 'First-year CSE (AI-ML) student building toward machine learning.',
@@ -33,7 +35,6 @@ export const content = {
   ],
 
   hero: {
-    eyebrow: 'Portfolio',
     ctaLabel: 'Explore my work',
     contactLabel: 'Contact me',
     interactionHint: 'Hover or tap the bubbles',

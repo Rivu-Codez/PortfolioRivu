@@ -13,6 +13,8 @@ describe('App', () => {
   it('renders without crashing', () => {
     render(<App />)
     expect(screen.getByRole('heading', { name: 'Rivu Ghosh' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Rivu Ghosh, portfolio home' })).toHaveTextContent('Portfolio')
+    expect(screen.queryByText('PORTFOLIO')).not.toBeInTheDocument()
   })
 
   it('renders the cinematic hero CTA and portrait', () => {

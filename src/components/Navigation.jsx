@@ -43,7 +43,7 @@ function Navigation() {
 
   return (
     <nav ref={navRef} className={`site-nav${isHidden ? ' site-nav--hidden' : ''}`} aria-label="Primary navigation">
-      <a className="site-nav-name" href="#top">{content.site.name}</a>
+      <a className="site-nav-name" href="#top" aria-label={content.site.navigationAriaLabel}>{content.site.navigationLabel}</a>
       <div className="site-nav-links">
         {content.navigation.map((item) => (
           <a key={item.target} href={`#${item.target}`}>{item.label}</a>
