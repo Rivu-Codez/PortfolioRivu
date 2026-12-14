@@ -16,6 +16,7 @@ describe('portfolio content', () => {
     expect(content.contact.intro).toBe('I am looking for internship opportunities and hackathon teams to join. If you have a role, a project or a team that could use a motivated machine learning student, I would be glad to hear from you.')
     expect(content.hero.bubbles).toHaveLength(5)
     expect(content.labels.viewOnGithub).toBe('GitHub')
+    expect(content.labels.projectViewOnGithub).toBe('View on GitHub')
     expect(content.labels.viewOnLinkedin).toBe('LinkedIn')
     expect(content.contact.github).toBe('https://github.com/Rivu-Codez')
     expect(content.contact.linkedin).toBe('https://www.linkedin.com/in/rivu-ghosh-abc2026/')

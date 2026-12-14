@@ -11,9 +11,9 @@ export const content = {
   },
   labels: {
     viewOnGithub: 'GitHub',
+    projectViewOnGithub: 'View on GitHub',
     viewOnLinkedin: 'LinkedIn',
     projectTechnologies: 'technologies',
-    screenshotComingSoon: 'Screenshot coming soon',
   },
   site: {
     name: 'Rivu Ghosh',
