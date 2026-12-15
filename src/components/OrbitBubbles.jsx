@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
+import { animationConfig } from '../animationConfig.js'
 
 function OrbitBubbles({ bubbles, hint }) {
   const stageRef = useRef(null)
@@ -74,7 +75,7 @@ function OrbitBubbles({ bubbles, hint }) {
                     initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: 8 }}
-                    transition={{ duration: 0.18 }}
+                    transition={{ duration: animationConfig.interaction.orbitPreviewDuration }}
                   >
                     <strong>{bubble.label}</strong>
                     <span>{bubble.preview}</span>
@@ -92,7 +93,7 @@ function OrbitBubbles({ bubbles, hint }) {
       </div>
       <AnimatePresence>
         {!hasInteracted && (
-          <motion.p className="orbit-hint" initial={{ opacity: 1 }} exit={{ opacity: 0 }}>
+          <motion.p className="orbit-hint" initial={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: animationConfig.interaction.orbitPreviewDuration }}>
             {hint}
           </motion.p>
         )}

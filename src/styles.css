@@ -35,11 +35,12 @@ button, a { font: inherit; }
 button:focus-visible, a:focus-visible { outline: 2px solid var(--cobalt-light); outline-offset: 5px; }
 ::selection { color: var(--text); background: var(--cobalt); }
 
-.site-nav { position: fixed; top: 0; right: 0; left: 0; z-index: 20; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--grid-gap); align-items: center; padding: 1.5rem var(--page-gutter); background: rgb(8 15 31 / 0.88); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); transition: transform 250ms ease; }
+.site-nav-intro { position: fixed; z-index: 20; width: 100%; transform: translateY(-100%); animation: nav-intro var(--intro-nav-duration) ease-out forwards; }
+.site-nav { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--grid-gap); align-items: center; padding: 1.5rem var(--page-gutter); background: rgb(8 15 31 / 0.88); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); transition: transform var(--nav-duration) ease; }
 .site-nav--hidden { pointer-events: none; transform: translateY(-100%); }
 .site-nav-name { grid-column: 1 / span 3; color: var(--color-white); font-family: var(--font-display); font-size: 1.5rem; letter-spacing: 0.08em; text-decoration: none; }
 .site-nav-links { grid-column: 7 / -1; display: flex; justify-content: flex-end; gap: clamp(1rem, 3vw, 2.5rem); }
-.site-nav-links a { color: var(--color-muted); font-size: 0.875rem; letter-spacing: 0.12em; text-decoration: none; text-transform: uppercase; transition: color 180ms ease; }
+.site-nav-links a { color: var(--color-muted); font-size: 0.875rem; letter-spacing: 0.12em; text-decoration: none; text-transform: uppercase; transition: color var(--link-duration) ease; }
 .site-nav-links a:hover { color: var(--color-white); }
 
 .hero { position: relative; min-height: 100svh; overflow: hidden; background: var(--color-black); isolation: isolate; }
@@ -64,7 +65,7 @@ h1 { max-width: 9ch; margin: 0; color: var(--text); font-size: clamp(5.5rem, 13v
 .hero-contact-link:hover { color: var(--text); background: var(--cobalt); transform: translateY(-2px); }
 
 .hero-tiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); width: 100%; }
-.hero-tile { position: relative; display: flex; min-height: 8rem; flex-direction: column; justify-content: space-between; gap: 1rem; padding: 1.5rem var(--page-gutter) 1.25rem 1.5rem; text-decoration: none; transition: transform 180ms ease; }
+.hero-tile { position: relative; display: flex; min-height: 8rem; flex-direction: column; justify-content: space-between; gap: 1rem; padding: 1.5rem var(--page-gutter) 1.25rem 1.5rem; text-decoration: none; transition: transform var(--tile-duration) ease; }
 .hero-tile:hover { z-index: 1; transform: translateY(-0.35rem); }
 .hero-tile--dark { color: var(--text); background: var(--black); }
 .hero-tile--light { color: var(--text-on-light); background: var(--band-light); }
@@ -135,6 +136,58 @@ h3 { margin: 0; color: var(--color-white); font-size: clamp(2rem, 3vw, 3.5rem); 
 .button-link { display: inline-flex; min-height: 3rem; align-items: center; padding: 0; border: 0; background: transparent; cursor: pointer; text-decoration: underline; white-space: nowrap; }
 .site-footer { padding: 2rem var(--page-gutter); color: var(--color-muted); font-size: 0.875rem; letter-spacing: 0.1em; text-align: center; text-transform: uppercase; }
 
+@keyframes nav-intro {
+  to { transform: translateY(0); }
+}
+
+@keyframes intro-portrait-opacity {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes intro-portrait-zoom {
+  from { transform: scale(1); }
+  to { transform: scale(var(--intro-portrait-zoom)); }
+}
+
+@keyframes intro-headline {
+  from { opacity: 0; transform: translateX(-60px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes intro-rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero--intro .portrait { animation: intro-portrait-opacity var(--intro-portrait-duration) ease-out both, intro-portrait-zoom var(--intro-portrait-zoom-duration) ease-out both; }
+.hero--intro .hero-heading h1 { animation: intro-headline var(--intro-headline-duration) ease-out var(--intro-headline-delay) both; }
+.hero--intro .hero-tagline { animation: intro-rise var(--intro-tagline-duration) ease-out var(--intro-tagline-delay) both; }
+.hero--intro .hero-actions { animation: intro-rise var(--intro-actions-duration) ease-out var(--intro-actions-delay) both; }
+.hero--intro + .hero-tiles { animation: intro-rise var(--intro-cue-duration) ease-out var(--intro-cue-delay) both; }
+
+.reveal-section:not(.reveal-section--visible) .reveal-heading { opacity: 0; transform: translateX(calc(var(--reveal-heading-distance) * -1)); }
+.reveal-section:not(.reveal-section--visible) .reveal-block { opacity: 0; transform: translateY(var(--reveal-block-distance)); }
+.reveal-section--visible .reveal-heading { animation: reveal-heading var(--reveal-duration) ease-out both; }
+.reveal-section--visible .reveal-block { animation: reveal-block var(--reveal-duration) ease-out calc(min(var(--reveal-index, 0) * var(--reveal-stagger), var(--reveal-max-stagger))) both; }
+.reveal-section--visible .reveal-block:nth-child(1) { --reveal-index: 0; }
+.reveal-section--visible .reveal-block:nth-child(2) { --reveal-index: 1; }
+.reveal-section--visible .reveal-block:nth-child(3) { --reveal-index: 2; }
+.reveal-section--visible .reveal-block:nth-child(4) { --reveal-index: 3; }
+.reveal-section--visible .reveal-block:nth-child(5) { --reveal-index: 4; }
+
+@keyframes reveal-heading {
+  from { opacity: 0; transform: translateX(calc(var(--reveal-heading-distance) * -1)); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes reveal-block {
+  from { opacity: 0; transform: translateY(var(--reveal-block-distance)); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animations-disabled *, .animations-disabled *::before, .animations-disabled *::after { animation: none !important; opacity: 1 !important; transform: none !important; }
+
 @media (max-width: 800px) {
   .site-nav { gap: 1rem; }
   .site-nav-name { grid-column: 1 / span 4; }
@@ -170,5 +223,6 @@ h3 { margin: 0; color: var(--color-white); font-size: clamp(2rem, 3vw, 3.5rem); 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
-  .site-nav { transition: none; }
+  .site-nav-intro, .site-nav, .hero--intro .portrait, .hero--intro .hero-heading h1, .hero--intro .hero-tagline, .hero--intro .hero-actions, .hero--intro + .hero-tiles { animation: none; transition: none; transform: none; }
+  .reveal-section:not(.reveal-section--visible) .reveal-heading, .reveal-section:not(.reveal-section--visible) .reveal-block { opacity: 1; transform: none; }
 }
