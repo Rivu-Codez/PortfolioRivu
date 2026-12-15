@@ -1,11 +1,11 @@
 import { content } from '../content.js'
 import Portrait from './Portrait.jsx'
 
-function Hero() {
+function Hero({ animationsEnabled = true }) {
   const [taglineLead, taglineAccent] = content.site.tagline.split(' toward ')
 
   return (
-    <section className="hero" aria-labelledby="hero-title">
+    <section className={`hero${animationsEnabled ? ' hero--intro' : ''}`} aria-labelledby="hero-title">
       <div className="hero-media">
         <Portrait src={content.site.portrait} alt={content.site.portraitAlt} />
       </div>

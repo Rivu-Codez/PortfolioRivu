@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+import { act, fireEvent, render, screen } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 import App from './App.jsx'
 
@@ -77,9 +77,11 @@ describe('App', () => {
   })
 
   it('hides the nav after scrolling down past the threshold', () => {
+    vi.useFakeTimers()
     const frameSpy = mockScrollFrame()
     setScrollY(0)
     render(<App />)
+    act(() => vi.advanceTimersByTime(500))
     const nav = screen.getByRole('navigation', { name: 'Primary navigation' })
 
     setScrollY(120)
@@ -87,12 +89,15 @@ describe('App', () => {
 
     expect(nav).toHaveClass('site-nav--hidden')
     frameSpy.mockRestore()
+    vi.useRealTimers()
   })
 
   it('shows the nav when scrolling up or returning to the top', () => {
+    vi.useFakeTimers()
     const frameSpy = mockScrollFrame()
     setScrollY(0)
     render(<App />)
+    act(() => vi.advanceTimersByTime(500))
     const nav = screen.getByRole('navigation', { name: 'Primary navigation' })
 
     setScrollY(120)
@@ -107,12 +112,15 @@ describe('App', () => {
     fireEvent.scroll(window)
     expect(nav).not.toHaveClass('site-nav--hidden')
     frameSpy.mockRestore()
+    vi.useRealTimers()
   })
 
   it('shows the nav when one of its links receives focus', () => {
+    vi.useFakeTimers()
     const frameSpy = mockScrollFrame()
     setScrollY(0)
     render(<App />)
+    act(() => vi.advanceTimersByTime(500))
     const nav = screen.getByRole('navigation', { name: 'Primary navigation' })
     const aboutLink = screen.getByRole('link', { name: 'About' })
 
@@ -123,5 +131,6 @@ describe('App', () => {
     fireEvent.focusIn(aboutLink)
     expect(nav).not.toHaveClass('site-nav--hidden')
     frameSpy.mockRestore()
+    vi.useRealTimers()
   })
 })

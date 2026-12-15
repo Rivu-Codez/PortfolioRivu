@@ -1,19 +1,27 @@
-import { motion, useReducedMotion } from 'framer-motion'
+import { useEffect, useRef, useState } from 'react'
+import { animationConfig } from '../animationConfig.js'
 
-function RevealSection({ children, ...props }) {
-  const reducedMotion = useReducedMotion()
+function RevealSection({ children, animate = true, notifyRevealStart, className = '', ...props }) {
+  const sectionRef = useRef(null)
+  const [isVisible, setIsVisible] = useState(!animate)
 
-  return (
-    <motion.section
-      {...props}
-      initial={reducedMotion ? false : { opacity: 0, y: 24 }}
-      whileInView={reducedMotion ? undefined : { opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={reducedMotion ? undefined : { duration: 0.45, ease: 'easeOut' }}
-    >
-      {children}
-    </motion.section>
-  )
+  useEffect(() => {
+    if (!animate || isVisible) return undefined
+    if (typeof IntersectionObserver === 'undefined') {
+      setIsVisible(true)
+      return undefined
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return
+      notifyRevealStart?.()
+      setIsVisible(true)
+      observer.disconnect()
+    }, { rootMargin: animationConfig.reveal.triggerMargin, threshold: 0 })
+    observer.observe(sectionRef.current)
+    return () => observer.disconnect()
+  }, [animate, isVisible, notifyRevealStart])
+
+  return <section ref={sectionRef} className={`${className}${animate ? ` reveal-section${isVisible ? ' reveal-section--visible' : ''}` : ''}`} {...props}>{children}</section>
 }
 
 export default RevealSection

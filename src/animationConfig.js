@@ -1,0 +1,63 @@
+// All animation values live here so the feel of the site can be tuned in one place.
+export const animationConfig = {
+  intro: {
+    navDuration: 0.5,
+    portraitDuration: 1,
+    portraitZoom: 1.04,
+    headlineDelay: 0.1,
+    headlineDuration: 0.6,
+    taglineDelay: 0.45,
+    taglineDuration: 0.4,
+    actionsDelay: 0.6,
+    actionsDuration: 0.4,
+    cueDelay: 0.75,
+    cueDuration: 0.4,
+    maxDuration: 2,
+  },
+  reveal: {
+    triggerMargin: '0px 0px 15% 0px',
+    headingDistance: 24,
+    blockDistance: 12,
+    duration: 0.35,
+    stagger: 0.05,
+    maxStagger: 0.25,
+    maxDuration: 0.6,
+  },
+  nav: {
+    hideAfter: 80,
+    ignoreDelta: 8,
+    duration: 0.25,
+  },
+  interaction: {
+    linkDuration: 0.18,
+    tileDuration: 0.18,
+    orbitPreviewDuration: 0.18,
+  },
+  frameGuard: {
+    sampleWindow: 0.3,
+    minimumAverageFps: 30,
+    minimumFps: 24,
+  },
+}
+
+export const animationCssVars = {
+  '--intro-nav-duration': `${animationConfig.intro.navDuration}s`,
+  '--intro-portrait-duration': `${animationConfig.intro.portraitDuration}s`,
+  '--intro-portrait-zoom': animationConfig.intro.portraitZoom,
+  '--intro-headline-delay': `${animationConfig.intro.headlineDelay}s`,
+  '--intro-headline-duration': `${animationConfig.intro.headlineDuration}s`,
+  '--intro-tagline-delay': `${animationConfig.intro.taglineDelay}s`,
+  '--intro-tagline-duration': `${animationConfig.intro.taglineDuration}s`,
+  '--intro-actions-delay': `${animationConfig.intro.actionsDelay}s`,
+  '--intro-actions-duration': `${animationConfig.intro.actionsDuration}s`,
+  '--intro-cue-delay': `${animationConfig.intro.cueDelay}s`,
+  '--intro-cue-duration': `${animationConfig.intro.cueDuration}s`,
+  '--reveal-heading-distance': `${animationConfig.reveal.headingDistance}px`,
+  '--reveal-block-distance': `${animationConfig.reveal.blockDistance}px`,
+  '--reveal-duration': `${animationConfig.reveal.duration}s`,
+  '--reveal-stagger': `${animationConfig.reveal.stagger}s`,
+  '--reveal-max-stagger': `${animationConfig.reveal.maxStagger}s`,
+  '--nav-duration': `${animationConfig.nav.duration}s`,
+  '--link-duration': `${animationConfig.interaction.linkDuration}s`,
+  '--tile-duration': `${animationConfig.interaction.tileDuration}s`,
+}
