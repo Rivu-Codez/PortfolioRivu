@@ -35,10 +35,6 @@ export const animationConfig = {
     tileDuration: 0.18,
     orbitPreviewDuration: 0.18,
   },
-  carousel: {
-    // A drag needs to move more than this many pixels before a click is cancelled.
-    dragThreshold: 6,
-  },
   frameGuard: {
     sampleWindow: 0.3,
     minimumAverageFps: 30,
