@@ -140,9 +140,14 @@ h3 { margin: 0; color: var(--color-white); font-size: clamp(2rem, 3vw, 3.5rem); 
   to { transform: translateY(0); }
 }
 
-@keyframes intro-portrait {
-  from { opacity: 0; transform: scale(var(--intro-portrait-zoom)); }
-  to { opacity: 1; transform: scale(1); }
+@keyframes intro-portrait-opacity {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes intro-portrait-zoom {
+  from { transform: scale(1); }
+  to { transform: scale(var(--intro-portrait-zoom)); }
 }
 
 @keyframes intro-headline {
@@ -155,7 +160,7 @@ h3 { margin: 0; color: var(--color-white); font-size: clamp(2rem, 3vw, 3.5rem); 
   to { opacity: 1; transform: translateY(0); }
 }
 
-.hero--intro .portrait { animation: intro-portrait var(--intro-portrait-duration) ease-out both; }
+.hero--intro .portrait { animation: intro-portrait-opacity var(--intro-portrait-duration) ease-out both, intro-portrait-zoom var(--intro-portrait-zoom-duration) ease-out both; }
 .hero--intro .hero-heading h1 { animation: intro-headline var(--intro-headline-duration) ease-out var(--intro-headline-delay) both; }
 .hero--intro .hero-tagline { animation: intro-rise var(--intro-tagline-duration) ease-out var(--intro-tagline-delay) both; }
 .hero--intro .hero-actions { animation: intro-rise var(--intro-actions-duration) ease-out var(--intro-actions-delay) both; }

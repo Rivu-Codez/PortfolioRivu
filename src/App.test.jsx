@@ -81,7 +81,7 @@ describe('App', () => {
     const frameSpy = mockScrollFrame()
     setScrollY(0)
     render(<App />)
-    act(() => vi.advanceTimersByTime(500))
+    act(() => vi.advanceTimersByTime(3000))
     const nav = screen.getByRole('navigation', { name: 'Primary navigation' })
 
     setScrollY(120)
@@ -97,7 +97,7 @@ describe('App', () => {
     const frameSpy = mockScrollFrame()
     setScrollY(0)
     render(<App />)
-    act(() => vi.advanceTimersByTime(500))
+    act(() => vi.advanceTimersByTime(3000))
     const nav = screen.getByRole('navigation', { name: 'Primary navigation' })
 
     setScrollY(120)
@@ -120,7 +120,7 @@ describe('App', () => {
     const frameSpy = mockScrollFrame()
     setScrollY(0)
     render(<App />)
-    act(() => vi.advanceTimersByTime(500))
+    act(() => vi.advanceTimersByTime(3000))
     const nav = screen.getByRole('navigation', { name: 'Primary navigation' })
     const aboutLink = screen.getByRole('link', { name: 'About' })
 

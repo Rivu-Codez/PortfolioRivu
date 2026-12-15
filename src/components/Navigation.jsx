@@ -12,7 +12,7 @@ function Navigation({ animationsEnabled = true }) {
       setIntroFinished(true)
       return undefined
     }
-    const timer = window.setTimeout(() => setIntroFinished(true), animationConfig.intro.navDuration * 1000)
+    const timer = window.setTimeout(() => setIntroFinished(true), animationConfig.intro.targetDuration * 1000)
     return () => window.clearTimeout(timer)
   }, [animationsEnabled])
 
