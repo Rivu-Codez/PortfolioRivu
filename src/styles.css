@@ -53,7 +53,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--cobalt-light); 
 .hero-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--grid-gap); min-height: 100svh; align-content: center; align-items: start; padding: 7rem var(--page-gutter) max(4rem, env(safe-area-inset-bottom)); }
 .eyebrow { grid-column: 1 / span 2; align-self: start; margin: 0; color: var(--color-muted); font-size: 0.875rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; }
 .hero-heading { grid-column: 3 / span 7; }
-h1, h2, h3 { font-family: var(--font-display); font-weight: 500; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 500; font-variant-numeric: lining-nums; }
 h1 { max-width: 9ch; margin: 0; color: var(--text); font-size: clamp(5.5rem, 13vw, 12rem); line-height: 0.82; letter-spacing: 0.01em; text-shadow: 0 0 18px rgba(40, 100, 210, 0.08); }
 .hero-tagline { max-width: 28rem; margin: 2rem 0 0; color: var(--color-white); font-size: clamp(1rem, 1.6vw, 1.25rem); line-height: 1.5; text-wrap: balance; }
 .hero-tagline span { color: var(--cobalt-light); }
@@ -98,7 +98,8 @@ h2 { grid-column: 3 / span 4; max-width: 9ch; margin: 0; color: var(--color-whit
 .education-item { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: var(--grid-gap); align-items: baseline; }
 .education-item h3 { grid-column: 1 / span 6; }
 .education-institution { grid-column: 7 / -1; margin: 0; color: var(--color-muted); font-size: 1rem; line-height: 1.5; }
-.education-details, .education-graduation { grid-column: 1 / -1; max-width: 52rem; margin: 1.5rem 0 0; color: var(--color-muted); line-height: 1.65; }
+.education-details, .education-graduation { grid-column: 1 / -1; max-width: 70ch; margin: 1.5rem 0 0; color: var(--color-muted); line-height: 1.65; }
+.education-qualification-nowrap { white-space: nowrap; }
 .education-graduation { margin-top: 0.75rem; font-size: 0.95rem; }
 h3 { margin: 0; color: var(--color-white); font-size: clamp(2rem, 3vw, 3.5rem); line-height: 0.9; letter-spacing: 0.02em; text-wrap: balance; }
 .skill-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--grid-gap); }
@@ -168,6 +169,7 @@ h3 { margin: 0; color: var(--color-white); font-size: clamp(2rem, 3vw, 3.5rem); 
 
 .reveal-section:not(.reveal-section--visible) .reveal-heading { opacity: 0; transform: translateX(calc(var(--reveal-heading-distance) * -1)); }
 .reveal-section:not(.reveal-section--visible) .reveal-block { opacity: 0; transform: translateY(var(--reveal-block-distance)); }
+.reveal-sentence { display: inline-block; }
 .reveal-section--visible .reveal-heading { animation: reveal-heading var(--reveal-duration) ease-out both; }
 .reveal-section--visible .reveal-block { animation: reveal-block var(--reveal-duration) ease-out calc(min(var(--reveal-index, 0) * var(--reveal-stagger), var(--reveal-max-stagger))) both; }
 .reveal-section--visible .reveal-block:nth-child(1) { --reveal-index: 0; }
