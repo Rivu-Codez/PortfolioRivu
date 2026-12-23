@@ -1,23 +1,273 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Rivu Ghosh — first-year CSE (AI-ML) student building toward machine learning." />
-    <meta property="og:title" content="Rivu Ghosh – Portfolio" />
-    <meta property="og:description" content="First-year CSE (AI-ML) student building toward machine learning." />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://rivu-codez.github.io/PortfolioRivu/" />
-    <meta property="og:image" content="https://rivu-codez.github.io/PortfolioRivu/images/og-preview.png" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Rivu Ghosh – Portfolio" />
-    <meta name="twitter:description" content="First-year CSE (AI-ML) student building toward machine learning." />
-    <meta name="twitter:image" content="https://rivu-codez.github.io/PortfolioRivu/images/og-preview.png" />
-    <link rel="icon" href="/PortfolioRivu/favicon.svg" type="image/svg+xml" />
-    <title>Rivu Ghosh – Portfolio</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rivu Ghosh – Creative Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;700&family=Great+Vibes&family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="src/styles.css" />
+</head>
+<body>
+  <canvas id="canvas"></canvas>
+  <div class="scrim"></div>
+
+  <nav class="navbar" id="navbar" aria-label="Primary navigation">
+    <a href="#" class="nav-brand">Portfolio</a>
+    <div class="nav-links">
+      <a href="#education">Education</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact Me</a>
+    </div>
+  </nav>
+
+  <main class="sections">
+    <!-- Section 1: Hero -->
+    <section class="hero">
+      <div class="hero-inner">
+        <h1 class="display">PORTFOLIO</h1>
+        <div class="hero-bottom">
+          <div class="hero-meta">
+            <div class="hero-name">Rivu Ghosh</div>
+            <div class="hero-role">B.Tech CSE (AI-ML), 1st Year</div>
+            <div class="hero-tagline">— First-year CSE (AI-ML) student building toward machine learning.</div>
+          </div>
+          <div class="hero-actions">
+            <a href="#projects" class="hero-btn hero-btn-primary">See Projects</a>
+            <a href="#contact" class="hero-btn hero-btn-secondary">Contact Me</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: About -->
+    <section class="about" id="about">
+      <div class="topbar">
+        <span>Creative Portfolio</span>
+        <span>Rivu Ghosh</span>
+      </div>
+      <div class="about-inner">
+        <div class="script">Hello, I am</div>
+        <h2 class="display">RIVU GHOSH</h2>
+        <div class="about-subtitle">CSE (AI-ML) &middot; Python &middot; Machine Learning</div>
+        <div class="about-divider"></div>
+        <div class="about-grid">
+          <div>
+            <div class="info-item">
+              <div class="info-label">Full Name</div>
+              <div class="info-value">Rivu Ghosh</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">Institution</div>
+              <div class="info-value">SRM IST, Ramapuram, Chennai</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">Focus</div>
+              <div class="info-value">Artificial Intelligence &amp; Machine Learning</div>
+            </div>
+          </div>
+          <div>
+            <div class="info-label">About</div>
+            <p class="about-text">
+              I’m Rivu Ghosh, a first-year B.Tech Computer Science and Engineering student
+              specialising in Artificial Intelligence and Machine Learning. My goal is a career in
+              machine learning, and I build projects to develop the skills it requires.
+            </p>
+            <p class="about-text">
+              I’m a first-year B.Tech CSE (AI/ML) student at SRMIST, Ramapuram, building toward an AI Engineer role. I prioritize hands-on problem-solving and system architecture over just syntax—using C, C++, Python, SQL, and data tools (Pandas, NumPy, Matplotlib) to turn math and code into working systems. Shaped by multiple hackathons, I’m now expanding into PyTorch, classical ML, predictive maintenance, RAG pipelines, and agentic workflows while aligning my coursework with standards like MCP and LangGraph.
+            </p>
+            <p class="about-text">
+              Outside of technology, I am a football fan and a supporter of FC Barcelona.
+            </p>
+          </div>
+        </div>
+        <div class="about-footer">&bull; Open to Internships, Hackathons, &amp; Collaborations</div>
+      </div>
+    </section>
+
+    <!-- Section 3: Education -->
+    <section class="education" id="education">
+      <div class="topbar">
+        <span>Creative Portfolio</span>
+        <span>Education</span>
+      </div>
+      <div class="right-inner">
+        <div class="heading-row">
+          <span class="script">My</span>
+          <h2 class="display">EDUCATION</h2>
+        </div>
+        <div class="card-single">
+          <article class="glass-card">
+            <div class="card-eyebrow">B.Tech CSE (AI-ML), 1st Year</div>
+            <div class="card-title">SRM Institute of Science and Technology, Ramapuram, Chennai</div>
+            <p class="card-desc">
+              I am pursuing a B.Tech in Computer Science and Engineering with a specialisation in
+              Artificial Intelligence and Machine Learning at SRM Institute of Science and
+              Technology, Ramapuram campus, Chennai. Currently in my first year, I am building a
+              strong foundation in programming, mathematics and the sciences, with coursework in
+              Programming for Problem Solving using C, Python-based computational work and Physics.
+              Alongside my classes, I turn what I learn into projects, from a Snake game in C to a
+              World Cup simulation in Python. My focus is on building the skills needed for a career
+              in machine learning.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Skills -->
+    <section class="skills" id="skills">
+      <div class="topbar">
+        <span>Creative Portfolio</span>
+        <span>Skills</span>
+      </div>
+      <div class="right-inner">
+        <div class="heading-row">
+          <span class="script">My</span>
+          <h2 class="display">SKILLS</h2>
+        </div>
+        <div class="card-grid">
+          <article class="glass-card">
+            <div class="card-eyebrow">Working with</div>
+            <ul class="skill-list">
+              <li>Python (NumPy, Pandas, Matplotlib)</li>
+              <li>C programming</li>
+              <li>Git version control and workflow management</li>
+            </ul>
+          </article>
+          <article class="glass-card">
+            <div class="card-eyebrow">Learning</div>
+            <ul class="skill-list">
+              <li>Scikit-learn and PyTorch</li>
+              <li>Mathematics for machine learning</li>
+              <li>GDScript (game development fundamentals)</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Projects -->
+    <section class="projects" id="projects">
+      <div class="topbar">
+        <span>Creative Portfolio</span>
+        <span>Projects</span>
+      </div>
+      <div class="projects-inner">
+        <div class="projects-heading">
+          <span class="script">My</span>
+          <h2 class="display">PROJECTS</h2>
+        </div>
+        <div class="project-list">
+          <div class="project-item">
+            <div class="project-lang">JavaScript</div>
+            <div>
+              <div class="project-name">STEM-Coding-Website</div>
+              <p class="project-desc">
+                A gamified e-learning platform website for STEM-based education, designed for
+                middle school students (Class 5–8) to help them visualize everyday concepts and
+                understand them properly.
+              </p>
+              <div class="project-meta">
+                <span class="tag">JavaScript</span>
+                <a
+                  class="project-link"
+                  href="https://github.com/Rivu-Codez/STEM-Coding-Website"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >View on GitHub &rarr;</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="project-item">
+            <div class="project-lang">C</div>
+            <div>
+              <div class="project-name">Snake-Game-In-C</div>
+              <p class="project-desc">
+                A Snake game made in the C programming language.
+              </p>
+              <div class="project-meta">
+                <span class="tag">C</span>
+                <a
+                  class="project-link"
+                  href="https://github.com/Rivu-Codez/Snake-Game-In-C"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >View on GitHub &rarr;</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="project-item">
+            <div class="project-lang">Python</div>
+            <div>
+              <div class="project-name">FIFA-Probability</div>
+              <p class="project-desc">
+                Simulating the 2026 FIFA World Cup in Python using a custom mathematical model,
+                evaluating predicted tournament progression against real-world performance.
+              </p>
+              <div class="project-meta">
+                <span class="tag">Python</span>
+                <span class="tag">Pandas</span>
+                <span class="tag">NumPy</span>
+                <span class="tag">Matplotlib</span>
+                <a
+                  class="project-link"
+                  href="https://github.com/Rivu-Codez/FIFA-Probability"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >View on GitHub &rarr;</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Contact -->
+    <section class="contact" id="contact">
+      <div class="topbar">
+        <span>Creative Portfolio</span>
+        <span>Contact</span>
+      </div>
+      <div class="contact-inner">
+        <div class="heading-row">
+          <span class="script">Get in</span>
+          <h2 class="display">TOUCH</h2>
+        </div>
+        <p class="contact-intro">
+          I am looking for internship opportunities and hackathon teams to join. If you have a role,
+          a project or a team that could use a motivated machine learning student, I would be glad
+          to hear from you.
+        </p>
+        <div class="contact-links">
+          <a
+            class="contact-btn"
+            href="https://github.com/Rivu-Codez"
+            target="_blank"
+            rel="noopener noreferrer"
+          >GitHub &rarr;</a>
+          <a
+            class="contact-btn"
+            href="https://www.linkedin.com/in/rivu-ghosh-abc2026/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >LinkedIn &rarr;</a>
+          <a
+            class="contact-btn contact-btn-primary"
+            href="mailto:rivughosh2021@gmail.com"
+          >Email Me &rarr;</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="src/scrollAnimation.js"></script>
+</body>
 </html>
