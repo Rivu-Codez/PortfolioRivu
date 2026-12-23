@@ -21,7 +21,7 @@ export const animationConfig = {
     headingDistance: 60,
     blockDistance: 24,
     duration: 0.7,
-    stagger: 0.15,
+    stagger: 0.12,
     maxStagger: 0.8,
     maxDuration: 1.5,
   },
